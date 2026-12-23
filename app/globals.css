@@ -1055,6 +1055,166 @@
     color: var(--color-accent);
     border-bottom-color: var(--color-accent);
   }
+
+  /* ── zone accents ─────────────────────────────────────────
+     The shell stays one system; each route gets one accent
+     inside <main>, so a page has a mood of its own without
+     forking the layout or the type. */
+  main[data-zone="home"],
+  main[data-zone="developer"] {
+    --color-accent: #cdf556;
+  }
+  main[data-zone="studio"] {
+    --color-accent: #e8a87c;
+  }
+  main[data-zone="craft"] {
+    --color-accent: #e8a0b4;
+  }
+  main[data-zone="templates"] {
+    --color-accent: #9db1ff;
+  }
+  html[data-theme="light"] main[data-zone="home"],
+  html[data-theme="light"] main[data-zone="developer"] {
+    --color-accent: #4f6508;
+  }
+  html[data-theme="light"] main[data-zone="studio"] {
+    --color-accent: #8a4b1f;
+  }
+  html[data-theme="light"] main[data-zone="craft"] {
+    --color-accent: #8a3b52;
+  }
+  html[data-theme="light"] main[data-zone="templates"] {
+    --color-accent: #3948a8;
+  }
+
+  /* Home index rows preview their route's accent. */
+  .dirrow[data-tone="developer"] {
+    --color-accent: #cdf556;
+  }
+  .dirrow[data-tone="studio"] {
+    --color-accent: #e8a87c;
+  }
+  .dirrow[data-tone="craft"] {
+    --color-accent: #e8a0b4;
+  }
+  .dirrow[data-tone="templates"] {
+    --color-accent: #9db1ff;
+  }
+  .dirrow[data-tone] .n {
+    color: var(--color-accent);
+  }
+  html[data-theme="light"] .dirrow[data-tone="developer"] {
+    --color-accent: #4f6508;
+  }
+  html[data-theme="light"] .dirrow[data-tone="studio"] {
+    --color-accent: #8a4b1f;
+  }
+  html[data-theme="light"] .dirrow[data-tone="craft"] {
+    --color-accent: #8a3b52;
+  }
+  html[data-theme="light"] .dirrow[data-tone="templates"] {
+    --color-accent: #3948a8;
+  }
+
+  /* ── developer: a working document ─────────────────────── */
+  .page-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 36px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .page-toc a {
+    color: var(--color-fg-3);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .page-toc a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+  .page-toc .n {
+    color: var(--color-accent);
+    margin-right: 6px;
+  }
+  main[data-zone="developer"] .page-title {
+    max-width: 22ch;
+  }
+
+  /* ── studio: the contact sheet ─────────────────────────── */
+  .studio-split {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .studio-split {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 48px;
+      align-items: start;
+    }
+  }
+  main[data-zone="studio"] .page-title {
+    max-width: 15ch;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    letter-spacing: -0.045em;
+  }
+  main[data-zone="studio"] .section-label,
+  main[data-zone="studio"] .spec dt {
+    color: var(--color-accent);
+  }
+  main[data-zone="studio"] .dirrow .nm {
+    font-size: 19px;
+  }
+
+  /* ── craft: stitched paper ─────────────────────────────── */
+  main[data-zone="craft"] .page-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+  }
+  main[data-zone="craft"] .page-head::after {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-top: 44px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--color-accent) 0 5px,
+      transparent 5px 13px
+    );
+    opacity: 0.55;
+  }
+  main[data-zone="craft"] .section-label,
+  main[data-zone="craft"] .spec dt {
+    color: var(--color-accent);
+  }
+  main[data-zone="craft"] .spec-row {
+    border-bottom-style: dashed;
+  }
+
+  /* ── templates: the shelf ──────────────────────────────── */
+  main[data-zone="templates"] .page-title {
+    font-size: clamp(3.2rem, 10vw, 7rem);
+    letter-spacing: -0.05em;
+  }
+  main[data-zone="templates"] .section-label {
+    color: var(--color-accent);
+  }
+  main[data-zone="templates"] .template-shot {
+    padding: 10px;
+  }
+  main[data-zone="templates"] .template-shot img {
+    border: 1px solid var(--color-hairline);
+  }
+  .template-n {
+    margin-right: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--color-accent);
+    vertical-align: middle;
+  }
 }
 
 @keyframes reveal-up {

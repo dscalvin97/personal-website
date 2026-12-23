@@ -418,6 +418,11 @@ Design rules that follow from it:
 - One primary action per screen; secondary and quiet actions follow.
 - The dot field stays a texture (very low alpha), not a feature.
 - No fake live indicators, no loader theater, no invented numbers.
+- Routes share the shell but may carry one accent and one layout
+  signature each (set `data-zone` on `<main>`): Software = lime working
+  document with a section index, Studio = amber contact sheet with a split
+  portfolio, Crochet = rose stitched paper, Templates = periwinkle shelf.
+  Keep it to one accent per screen and check both themes.
 
 ## 9. Repository research verdicts
 
@@ -513,6 +518,9 @@ Completed in the workshop-ledger pass:
 - [x] Rendered `public/templates/spooky-invite.png` on `/templates/`.
 - [x] Removed the loader overlay and rebuilt the nav, hero, ledger rows,
       page headers, spec lists, command buttons and footer.
+- [x] Added route-specific accents and layout signatures (developer index
+      and working-document header, studio split, craft stitch rules,
+      templates shelf) plus the optional light theme.
 
 Still open:
 

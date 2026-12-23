@@ -29,17 +29,20 @@ export function PageHeader({
 }
 
 export function Section({
+  id,
   label,
   narrow,
   children,
 }: {
+  /** Anchor target for in-page navigation. */
+  id?: string;
   label: string;
   /** Reading-column rhythm for prose sections. */
   narrow?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section className="section">
+    <section id={id} className="section">
       <div className="shell">
         <div className="section-head">
           <h2 className="section-label">{label}</h2>
@@ -80,6 +83,7 @@ export function DirRow({
   size,
   blurb,
   href,
+  tone,
 }: {
   kind?: "dir" | "file";
   n?: string;
@@ -87,6 +91,8 @@ export function DirRow({
   size?: string;
   blurb?: string;
   href?: string;
+  /** Optional zone tint for index rows that preview a route's accent. */
+  tone?: string;
 }) {
   const cls = `dirrow ${kind === "file" ? "file" : ""} reveal`;
   const external = !!href && /^https?:\/\//.test(href);
@@ -106,19 +112,29 @@ export function DirRow({
 
   if (href && external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cls}
+        data-tone={tone}
+      >
         {body}
       </a>
     );
   }
   if (href) {
     return (
-      <Link href={href} className={cls}>
+      <Link href={href} className={cls} data-tone={tone}>
         {body}
       </Link>
     );
   }
-  return <div className={cls}>{body}</div>;
+  return (
+    <div className={cls} data-tone={tone}>
+      {body}
+    </div>
+  );
 }
 
 export function LinkLine({

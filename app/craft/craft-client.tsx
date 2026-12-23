@@ -59,7 +59,7 @@ export function CraftPageClient() {
           detail={draftDetail(preview.payload)}
         />
       ) : null}
-      <main id="main">
+      <main id="main" data-zone="craft">
         <PageHeader
           index={cr.index}
           eyebrow={cr.eyebrow}

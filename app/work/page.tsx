@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main id="main">
+    <main id="main" data-zone="work">
       <meta httpEquiv="refresh" content="0;url=/developer/" />
       <div className="shell page-head">
         <p className="eyebrow">moved</p>

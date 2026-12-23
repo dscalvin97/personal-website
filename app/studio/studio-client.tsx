@@ -59,24 +59,31 @@ export function StudioPageClient() {
           detail={draftDetail(preview.payload)}
         />
       ) : null}
-      <main id="main">
+      <main id="main" data-zone="studio">
         <PageHeader index={s.index} eyebrow={s.eyebrow} title={s.title} lede={s.lede}>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <CommandButton command="get_cv" />
           </div>
         </PageHeader>
 
-        <Section label={asText(s.portfolioLabel)} narrow>
-          <div className="measure">
-            <p>{renderHtml(s.portfolioHtml)}</p>
-          </div>
-          <div className="mt-6">
-            <a href={blendkit} target="_blank" rel="noopener noreferrer" className="h4">
-              <span className="p">&gt;</span>
-              {asText(s.blendkitLabel)}
-            </a>
-          </div>
-          <div className="mt-6">
+        <Section label={asText(s.portfolioLabel)}>
+          <div className="studio-split">
+            <div>
+              <div className="measure">
+                <p>{renderHtml(s.portfolioHtml)}</p>
+              </div>
+              <div className="mt-6">
+                <a
+                  href={blendkit}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h4"
+                >
+                  <span className="p">&gt;</span>
+                  {asText(s.blendkitLabel)}
+                </a>
+              </div>
+            </div>
             <DirRow
               kind="dir"
               n={asText(s.portfolioCard.n)}

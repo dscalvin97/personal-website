@@ -55,7 +55,7 @@ export function TemplatesPageClient() {
           detail={draftDetail(preview.payload)}
         />
       ) : null}
-      <main id="main">
+      <main id="main" data-zone="templates">
         <PageHeader
           index={t.index}
           eyebrow={t.eyebrow}
@@ -65,7 +65,7 @@ export function TemplatesPageClient() {
 
         <Section label={t.catalogLabel}>
           <div className="template-list">
-            {items.map((item) => (
+            {items.map((item, i) => (
               <article key={item.name} className="template-entry">
                 {item.image ? (
                   <a
@@ -87,7 +87,12 @@ export function TemplatesPageClient() {
                 ) : null}
                 <div className="template-body">
                   <div className="template-title-row">
-                    <h3 className="template-name">{item.name}</h3>
+                    <h3 className="template-name">
+                      <span className="template-n">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {item.name}
+                    </h3>
                     <span className="meta">
                       {[...item.stack, item.meta].filter(Boolean).join(" · ")}
                     </span>

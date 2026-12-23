@@ -48,6 +48,13 @@ export function HomePageClient() {
       ];
 
   const index = home.index || [];
+  const toneFor = (href: string) => {
+    if (href.startsWith("/developer")) return "developer";
+    if (href.startsWith("/studio")) return "studio";
+    if (href.startsWith("/craft")) return "craft";
+    if (href.startsWith("/templates")) return "templates";
+    return undefined;
+  };
 
   return (
     <>
@@ -57,7 +64,7 @@ export function HomePageClient() {
           detail={draftDetail(preview.payload)}
         />
       ) : null}
-      <main id="main">
+      <main id="main" data-zone="home">
         <section className="hero">
           <div className="shell hero-grid">
             <div className="hero-copy enter">
@@ -177,6 +184,7 @@ export function HomePageClient() {
                   size={asText(item.meta)}
                   blurb={asText(item.blurb)}
                   href={item.href}
+                  tone={toneFor(item.href)}
                 />
               ))}
             </div>

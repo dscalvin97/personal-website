@@ -106,6 +106,17 @@ export function DeveloperPageClient() {
       "education",
     ].includes(String(c));
 
+  const toc: [string, string][] = [
+    ["how-i-work", d.howLabel],
+    ["case-files", d.casesLabel],
+    ["experience", workPage.sections.experience],
+    ["highlights", workPage.sections.highlights],
+    ["education", workPage.sections.education],
+    ["stack", d.stackLabel],
+    ["tools", workPage.sections.tools],
+    ["contact", workPage.sections.contact],
+  ];
+
   return (
     <>
       {showBanner ? (
@@ -114,15 +125,23 @@ export function DeveloperPageClient() {
           detail={draftDetail(preview.payload)}
         />
       ) : null}
-      <main id="main">
+      <main id="main" data-zone="developer">
         <PageHeader index={d.index} eyebrow={d.eyebrow} title={d.title} lede={d.lede}>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <CommandButton command="get_cv" />
             <p className="meta">Updated {siteMeta.updatedAt}</p>
           </div>
+          <nav className="page-toc" aria-label="On this page">
+            {toc.map(([id, label], i) => (
+              <a key={id} href={`#${id}`}>
+                <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                {label}
+              </a>
+            ))}
+          </nav>
         </PageHeader>
 
-        <Section label={d.howLabel}>
+        <Section id="how-i-work" label={d.howLabel}>
           <div className="measure">
             {asTextList(d.how).map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
@@ -130,7 +149,7 @@ export function DeveloperPageClient() {
           </div>
         </Section>
 
-        <Section label={d.casesLabel}>
+        <Section id="case-files" label={d.casesLabel}>
           <div className="ledger">
             {(d.cases || []).map((cse) => (
               <DirRow
@@ -145,7 +164,7 @@ export function DeveloperPageClient() {
           </div>
         </Section>
 
-        <Section label={workPage.sections.experience}>
+        <Section id="experience" label={workPage.sections.experience}>
           <div>
             {preview.mode && c === "roles" ? (
               <div className="mb-8 border border-hairline bg-raised p-6">
@@ -258,7 +277,7 @@ export function DeveloperPageClient() {
           </div>
         </Section>
 
-        <Section label={workPage.sections.highlights}>
+        <Section id="highlights" label={workPage.sections.highlights}>
           <ul className="bullets max-w-none">
             {achievements.map((item) => (
               <li key={item} className="reveal">
@@ -268,7 +287,7 @@ export function DeveloperPageClient() {
           </ul>
         </Section>
 
-        <Section label={workPage.sections.education}>
+        <Section id="education" label={workPage.sections.education}>
           <div className="border-t border-hairline">
             {education.map((item) => (
               <div
@@ -285,11 +304,11 @@ export function DeveloperPageClient() {
           </div>
         </Section>
 
-        <Section label={d.stackLabel}>
+        <Section id="stack" label={d.stackLabel}>
           <SpecList items={asSpecList(d.stack)} />
         </Section>
 
-        <Section label={workPage.sections.tools}>
+        <Section id="tools" label={workPage.sections.tools}>
           <div className="measure">
             <p>
               {skills.languages}. {skills.web}. {skills.data}. {skills.cloud}.{" "}
@@ -302,7 +321,7 @@ export function DeveloperPageClient() {
           </div>
         </Section>
 
-        <Section label={workPage.sections.contact}>
+        <Section id="contact" label={workPage.sections.contact}>
           <div className="measure">
             <p>
               {profile.name} · {profile.location}

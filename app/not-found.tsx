@@ -4,7 +4,7 @@
  */
 export default function NotFound() {
   return (
-    <main id="main">
+    <main id="main" data-zone="404">
       <div className="shell page-head">
         <p className="eyebrow">404</p>
         <h1 className="page-title">No such page.</h1>
