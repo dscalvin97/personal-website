@@ -33,5 +33,12 @@ rsync to `/var/www/calvin/` + nginx reload. Content lives in `content/*.json`
 No WebGL ships in the UI — the old `hero-scene*.tsx` files were dead code and
 were deleted in the 2026-10 neo-brutalist redesign; three.js / @react-three/*
 stay in `package.json` for future /studio inline demos only. All UI motion is
-hand-written CSS (reactive dot field, site loader) with reduced-motion kill
-paths; zero idle rAF.
+hand-written CSS (reactive dot field, entrance reveals) with reduced-motion
+kill paths; zero idle rAF. The 2026-12 "workshop ledger" pass refined the
+neo-brutalist terminal chrome; `PRACTICES.md` records the current direction.
+
+## References
+
+- `PRACTICES.md` — engineering, security, Next.js 16, CMS and personal-shop
+  practices for this project. Read it before changing code, content, CI or the
+  CMS.
