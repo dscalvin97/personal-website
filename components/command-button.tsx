@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/lib/content";
 
-/** Locked command set — discussions/2026-10-23-copy-round.md §6. */
-export type Command = "get_cv" | "shop_patterns" | "mail_calvin" | "copy_email";
+/** Command set. Shop commands return only when there is a real product. */
+export type Command = "get_cv" | "mail_calvin" | "copy_email";
 
 /**
- * BLEND B command bar (locked): a 7px under-edge that collapses into
- * the page on press. copy_email uses MOTION 2's stamp as its
- * confirmation — no toast; the label swaps to "copied" too, which is
- * the confirmation users get when animations are off (reduce-motion).
+ * Command bar: one primary action, quiet text actions for the rest.
+ * copy_email confirms by swapping its own label to "copied" (and a
+ * visually hidden status), so it still works with motion off.
  */
 export function CommandButton({ command }: { command: Command }) {
   const [copied, setCopied] = useState(false);
@@ -35,8 +34,7 @@ export function CommandButton({ command }: { command: Command }) {
   }
 
   const prompt = <span className="p">&gt;</span>;
-  const variant =
-    command === "get_cv" ? " primary" : command === "shop_patterns" ? "" : " quiet";
+  const variant = command === "get_cv" ? " primary" : " quiet";
 
   if (command === "copy_email") {
     return (
@@ -60,19 +58,6 @@ export function CommandButton({ command }: { command: Command }) {
         download="Calvin-Dsouza-Resume.pdf"
       >
         {prompt} get_cv
-      </a>
-    );
-  }
-
-  if (command === "shop_patterns") {
-    return (
-      <a
-        className={`cmd${variant}`}
-        href={profile.links.gumroad}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {prompt} shop_patterns
       </a>
     );
   }

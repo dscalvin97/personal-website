@@ -7,8 +7,7 @@ import {
   draftLabel,
   useCmsPreview,
 } from "@/components/cms-preview";
-import { LinkLine, PageHeader, Section, SpecList } from "@/components/page-parts";
-import { CommandButton } from "@/components/command-button";
+import { PageHeader, Section, SpecList } from "@/components/page-parts";
 import { craft as baseCraft } from "@/lib/content";
 
 function asText(value: unknown): string {
@@ -70,19 +69,7 @@ export function CraftPageClient() {
         <Section label={cr.makeLabel}>
           <div className="measure">
             {asTextList(cr.make).map((p) => (
-              <p key={p.slice(0, 24)}>
-                {p.includes("Gumroad") ? (
-                  <>
-                    {p.split("Gumroad")[0]}
-                    <LinkLine href="https://dscalvin.gumroad.com/" external>
-                      Gumroad
-                    </LinkLine>
-                    {p.split("Gumroad")[1]}
-                  </>
-                ) : (
-                  p
-                )}
-              </p>
+              <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
         </Section>
@@ -94,9 +81,6 @@ export function CraftPageClient() {
         <Section label={cr.contactLabel}>
           <div className="measure">
             <p>{renderHtml(cr.contactHtml)}</p>
-            <div className="mt-6">
-              <CommandButton command="shop_patterns" />
-            </div>
           </div>
         </Section>
       </main>

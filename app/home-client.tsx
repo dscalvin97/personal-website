@@ -76,7 +76,6 @@ export function HomePageClient() {
               <p className="lede">{asText(home.lede)}</p>
               <div className="hero-actions">
                 <CommandButton command="get_cv" />
-                <CommandButton command="shop_patterns" />
                 <CommandButton command="mail_calvin" />
                 <CommandButton command="copy_email" />
               </div>

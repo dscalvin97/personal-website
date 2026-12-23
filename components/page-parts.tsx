@@ -137,27 +137,4 @@ export function DirRow({
   );
 }
 
-export function LinkLine({
-  href,
-  children,
-  external,
-}: {
-  href: string;
-  children: ReactNode;
-  external?: boolean;
-}) {
-  const cls =
-    "text-brass underline decoration-copper/50 underline-offset-4 transition-colors hover:text-copper";
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-        {children}
-      </a>
-    );
-  }
-  return (
-    <a href={href} className={cls}>
-      {children}
-    </a>
-  );
-}
+

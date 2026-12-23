@@ -84,6 +84,8 @@ For a one-person shop selling digital goods (patterns, templates, assets):
   readable prices.
 - **Legal basics**: your name/business identity, contact, terms, privacy, and
   the license are reachable from the shop surface.
+- **Don't advertise an empty shop.** No buy CTA, "opening soon" page, or
+  storefront link until there is a real product to buy.
 
 ## 3. Web engineering essentials
 
@@ -386,9 +388,6 @@ Project-specific Next notes:
   `discussions/2026-10-23-redesign-intent.md` (historical context).
 - No UI component library, no WebGL in the main UI, no full-screen 3D hero.
   The 3D shop is a separate prototype branch; it does not ship through `out/`.
-- The Gumroad storefront source lives in `gumroad/` and does not ship through
-  `out/` either. `profile.html` is dependency-free; product pages are the
-  source of truth; never embed buy buttons in the profile HTML.
 - All copy comes from `content/`. If you add a string, add the CMS field too.
 - Nav has four slots: Software, Studio, Crochet, Templates. `/work` is folded
   into `/developer/`.
@@ -549,8 +548,6 @@ Priority 2 (quality)
 
 Priority 3 (prototype)
 
-- [ ] Publish the Gumroad profile page once the `gumroad` CLI is installed and
-      authenticated (`gumroad user page publish ./gumroad/profile.html`).
 - [ ] Implement the draw-call merge in `prototype/shop/index.html`
       (`mergeGeometries` is imported but unused).
 - [ ] Add WebGL context-loss handling and a no-JS fallback.

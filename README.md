@@ -48,4 +48,3 @@ framework rules: [PRACTICES.md](PRACTICES.md).
 
 - [LinkedIn](https://www.linkedin.com/in/dscalvin)
 - [GitHub](https://github.com/dscalvin97)
-- [Gumroad](https://dscalvin.gumroad.com/)
