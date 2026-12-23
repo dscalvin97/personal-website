@@ -1088,3 +1088,68 @@
     transform: none !important;
   }
 }
+
+/* ── light theme ─────────────────────────────────────────────
+   Token override only; components keep their structure. The
+   default stays dark. Persisted in localStorage("cf-theme") and
+   applied pre-paint by the inline script in app/layout.tsx. */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f4f0e6;
+  --color-raised: #fbf8f0;
+  --color-raised-2: #ece5d6;
+  --color-hairline: #d9d1c1;
+  --color-hairline-strong: #b8ad99;
+  --color-fg: #1b1a16;
+  --color-fg-2: #4d4a42;
+  --color-fg-3: #6b655a;
+  --color-accent: #4f6508;
+  --color-accent-ink: #f7f3e8;
+  --color-warm: #9a4f26;
+  --color-danger: #a13e33;
+
+  /* legacy aliases used by CMS-authored HTML */
+  --color-blk: #f4f0e6;
+  --color-wht: #1b1a16;
+  --color-lime: #4f6508;
+  --color-yell: #7a5a00;
+  --color-blue: #3348a8;
+  --color-mag: #a13e33;
+  --color-term: #f4f0e6;
+  --color-grn: #4d4a42;
+  --color-edge: #d9d1c1;
+  --color-dim: #6b655a;
+  --color-note: #4d4a42;
+  --color-ink: #1b1a16;
+  --color-ink-2: #1b1a16;
+  --color-paper: #1b1a16;
+  --color-muted: #4d4a42;
+  --color-line: #d9d1c1;
+  --color-copper: #4f6508;
+  --color-brass: #1b1a16;
+  --color-moss: #6b7a55;
+  --color-clay: #a3542a;
+}
+
+html[data-theme="light"] .field .far {
+  background-image: radial-gradient(
+    rgba(27, 26, 22, 0.08) 1px,
+    transparent 1.4px
+  );
+}
+html[data-theme="light"] .field .near {
+  background-image: radial-gradient(
+    rgba(27, 26, 22, 0.12) 1.2px,
+    transparent 1.6px
+  );
+}
+html[data-theme="light"] .field .scan {
+  opacity: 0.22;
+}
+html[data-theme="light"] .field .blob.a {
+  background: rgba(79, 101, 8, 0.045);
+}
+html[data-theme="light"] .field .blob.b {
+  background: rgba(154, 79, 38, 0.035);
+}

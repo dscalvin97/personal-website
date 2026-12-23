@@ -1,4 +1,5 @@
 import { FieldToggle } from "@/components/field-toggle";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { profile } from "@/lib/content";
 
 /**
@@ -67,7 +68,10 @@ export function SiteFooter() {
               · <a href="/sitemap.xml">sitemap</a>
             </p>
             <div className="colophon-row">
-              <FieldToggle />
+              <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <ThemeToggle />
+                <FieldToggle />
+              </span>
               <span>calvin.makes.fyi</span>
             </div>
           </div>

@@ -86,9 +86,9 @@ const personJsonLd = {
   ],
 };
 
-// Pre-paint: apply the saved reactive-field preference before first paint
-// so off-switchers never see a flash of dots (inline script, no hydration).
-const fieldBootScript = `try{if(localStorage.getItem("cf-field")==="0")document.documentElement.classList.add("no-field")}catch(e){}`;
+// Pre-paint: apply saved field and theme preferences before first paint so
+// users never see a flash of dots or the wrong theme (inline, no hydration).
+const bootScript = `try{if(localStorage.getItem("cf-field")==="0")document.documentElement.classList.add("no-field");if(localStorage.getItem("cf-theme")==="light"){document.documentElement.dataset.theme="light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f4f0e6")}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -101,7 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <script dangerouslySetInnerHTML={{ __html: fieldBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-accent-ink"

@@ -347,6 +347,10 @@ Project-specific Next notes:
 - `animation-timeline: view()` needs an `@supports not (...)` fallback.
 - Check `@property` support; the dot field degrades without it but must not
   break layout.
+- Theme variants override the semantic tokens on `html[data-theme="light"]`;
+  components keep their structure. Default stays dark, the choice persists in
+  `localStorage("cf-theme")`, and a pre-paint inline script applies it. Check
+  contrast in both themes (light `fg-3` had to be darkened to pass).
 - Legacy token names (`--color-brass`, `--color-copper`, …) are remapped
   deliberately; don't rename them without migrating all CMS HTML strings.
 
@@ -460,7 +464,8 @@ Accessibility
 
 - [ ] Keyboard-only pass: skip link, nav, every control, focus visible, no trap.
 - [ ] One `h1`, sensible heading order, landmarks, `aria-current`.
-- [ ] Contrast checked on rendered pixels; focus ring contrast checked.
+- [ ] Contrast checked on rendered pixels in both themes; focus ring
+      contrast checked.
 - [ ] `prefers-reduced-motion` leaves a usable page; no infinite motion.
 - [ ] Images have correct alt; decorative ones are empty/aria-hidden.
 
