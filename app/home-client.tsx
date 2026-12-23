@@ -141,13 +141,6 @@ export function HomePageClient() {
                   >
                     github
                   </a>
-                  <a
-                    href={profile.links.gumroad}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    gumroad
-                  </a>
                 </div>
               </div>
 

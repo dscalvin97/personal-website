@@ -44,10 +44,6 @@ export function SiteFooter() {
                 github
               </a>
               (1){" "}
-              <a href={profile.links.gumroad} {...ext}>
-                gumroad
-              </a>
-              (1){" "}
               <a href={profile.links.linkedin} {...ext}>
                 linkedin
               </a>

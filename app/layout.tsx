@@ -79,11 +79,7 @@ const personJsonLd = {
     addressLocality: "Mumbai",
     addressCountry: "IN",
   },
-  sameAs: [
-    profile.links.linkedin,
-    profile.links.github,
-    profile.links.gumroad,
-  ],
+  sameAs: [profile.links.linkedin, profile.links.github],
 };
 
 // Pre-paint: apply saved field and theme preferences before first paint so
