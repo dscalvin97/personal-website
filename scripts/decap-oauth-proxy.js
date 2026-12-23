@@ -1,5 +1,6 @@
 const http = require("http");
 const https = require("https");
+const crypto = require("crypto");
 const { URL } = require("url");
 
 const PORT = Number(process.env.PORT || 8787);
@@ -15,6 +16,45 @@ if (!CLIENT_ID || !CLIENT_SECRET) {
 const GITHUB_AUTHORIZE = "https://github.com/login/oauth/authorize";
 const GITHUB_TOKEN = "https://github.com/login/oauth/access_token";
 const CALLBACK_PATH = "/admin/oauth/callback";
+
+/* OAuth state: in-memory, single-process, 10-minute lifetime. A restart
+   invalidates in-flight logins, which is an acceptable trade for refusing
+   a callback that this server did not start. */
+const STATES = new Map();
+const STATE_TTL_MS = 10 * 60 * 1000;
+
+function pruneStates() {
+  const now = Date.now();
+  for (const [state, expiry] of STATES) {
+    if (expiry <= now) STATES.delete(state);
+  }
+}
+
+function newState() {
+  pruneStates();
+  const state = crypto.randomBytes(24).toString("hex");
+  STATES.set(state, Date.now() + STATE_TTL_MS);
+  return state;
+}
+
+function consumeState(state) {
+  if (!state) return false;
+  pruneStates();
+  const expiry = STATES.get(state);
+  STATES.delete(state);
+  return Boolean(expiry && expiry > Date.now());
+}
+
+/* JSON is not safe inside <script>: a value containing </script> ends the
+   block early. Escape the characters that can change the parse context. */
+function scriptJson(value) {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
 
 function request(url, { method = "GET", headers = {}, body } = {}) {
   return new Promise((resolve, reject) => {
@@ -48,6 +88,10 @@ function html(res, body, status = 200) {
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy":
+      "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
   });
   res.end(body);
 }
@@ -144,9 +188,9 @@ function successPage(token) {
   <p>Authorized. You can close this window.</p>
   <script>
     (function () {
-      var data = ${JSON.stringify({ token })};
+      var data = ${scriptJson({ token })};
       var provider = "github";
-      var origin = ${JSON.stringify(SITE)};
+      var origin = ${scriptJson(SITE)};
       if (window.opener) {
         window.opener.postMessage(
           "authorization:" + provider + ":success:" + JSON.stringify(data),
@@ -174,8 +218,8 @@ function errorPage(message) {
   <p>Authorization failed: ${String(message).replace(/[<>&]/g, "")}</p>
   <script>
     (function () {
-      var msg = ${JSON.stringify(String(message))};
-      var origin = ${JSON.stringify(SITE)};
+      var msg = ${scriptJson(String(message))};
+      var origin = ${scriptJson(SITE)};
       if (window.opener) {
         window.opener.postMessage(
           "authorization:github:error:" + JSON.stringify({ message: msg }),
@@ -244,10 +288,7 @@ async function handle(req, res) {
     gh.searchParams.set("client_id", CLIENT_ID);
     gh.searchParams.set("redirect_uri", SITE + CALLBACK_PATH);
     gh.searchParams.set("scope", scope);
-    gh.searchParams.set(
-      "state",
-      Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
-    );
+    gh.searchParams.set("state", newState());
     res.writeHead(302, {
       Location: gh.toString(),
       "Cache-Control": "no-store",
@@ -257,6 +298,13 @@ async function handle(req, res) {
 
   // GitHub redirects here after user approves
   if (path === CALLBACK_PATH) {
+    if (!consumeState(url.searchParams.get("state"))) {
+      return html(
+        res,
+        errorPage("Invalid or expired state. Start again from the CMS login."),
+        400
+      );
+    }
     const code = url.searchParams.get("code");
     const ghError = url.searchParams.get("error");
     if (ghError || !code) {
