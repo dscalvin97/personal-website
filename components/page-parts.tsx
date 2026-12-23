@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 export function PageHeader({
@@ -15,23 +15,13 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="border-b-2 pt-12 pb-12 sm:pt-16 sm:pb-16">
-      <div className="mx-auto w-full max-w-4xl px-5 enter">
-        <p className="kicker" style={{ "--i": 0 } as CSSProperties}>
-          {index} — {eyebrow}
+    <header className="page-head">
+      <div className="shell enter">
+        <p className="eyebrow">
+          {index} / {eyebrow}
         </p>
-        <h1
-          className="mt-6 max-w-3xl text-[clamp(2.2rem,6vw,4.25rem)] leading-[0.98] font-black tracking-[-0.02em] text-lime uppercase"
-          style={{ "--i": 1 } as CSSProperties}
-        >
-          {title}
-        </h1>
-        <p
-          className="measure mt-6 text-base leading-relaxed text-paper/85 sm:text-lg"
-          style={{ "--i": 2 } as CSSProperties}
-        >
-          {lede}
-        </p>
+        <h1 className="page-title">{title}</h1>
+        <p className="page-lede">{lede}</p>
         {children}
       </div>
     </header>
@@ -44,20 +34,18 @@ export function Section({
   children,
 }: {
   label: string;
-  /** Reading-column rhythm (Leo's /studio assignment). */
+  /** Reading-column rhythm for prose sections. */
   narrow?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section className="border-b-2 py-12 sm:py-16">
-      <div className="mx-auto w-full max-w-4xl px-5">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-lg font-black tracking-wide text-wht uppercase sm:text-xl">
-            {label}
-          </h2>
-          <div className="tick-rule hidden flex-1 sm:block" aria-hidden="true" />
+    <section className="section">
+      <div className="shell">
+        <div className="section-head">
+          <h2 className="section-label">{label}</h2>
+          <div className="tick-rule" aria-hidden="true" />
         </div>
-        <div className={narrow ? "mt-6 max-w-2xl" : "mt-6"}>{children}</div>
+        <div className={narrow ? "max-w-2xl" : undefined}>{children}</div>
       </div>
     </section>
   );
@@ -69,16 +57,11 @@ export function SpecList({
   items: { k: string; v: string }[];
 }) {
   return (
-    <dl className="divide-y border-y">
+    <dl className="spec">
       {items.map((item) => (
-        <div
-          key={item.k}
-          className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4"
-        >
-          <dt className="meta font-bold text-grn">{item.k}</dt>
-          <dd className="text-sm leading-relaxed text-paper/90 sm:text-[0.95rem]">
-            {item.v}
-          </dd>
+        <div key={item.k} className="spec-row">
+          <dt>{item.k}</dt>
+          <dd>{item.v}</dd>
         </div>
       ))}
     </dl>
@@ -86,46 +69,44 @@ export function SpecList({
 }
 
 /**
- * CARD 2 directory row (locked index/card element) + HOVER 4 caret
- * invert on link rows. kind="dir" appends the lime `/` and defaults
- * to `drwxr-xr-x`; kind="file" defaults to `-rw-r--r--`.
+ * Ledger row: number, name, meta, optional blurb, trailing arrow.
+ * The old `drwxr-xr-x` costume is gone; the structure is still a
+ * directory listing, just quiet.
  */
 export function DirRow({
   kind = "file",
-  perm,
+  n,
   name,
   size,
   blurb,
   href,
 }: {
   kind?: "dir" | "file";
-  perm?: string;
+  n?: string;
   name: string;
   size?: string;
   blurb?: string;
   href?: string;
 }) {
-  const cls = `dirrow reveal${kind === "file" ? " file" : ""}`;
+  const cls = `dirrow ${kind === "file" ? "file" : ""} reveal`;
   const external = !!href && /^https?:\/\//.test(href);
+  // The row draws its own arrow; strip one the content already appended.
+  const cleanSize = size?.replace(/\s*↗\s*$/, "");
   const body = (
     <>
-      <span className="perm">
-        {perm ?? (kind === "dir" ? "drwxr-xr-x" : "-rw-r--r--")}
-      </span>
+      {n ? <span className="n">{n}</span> : <span className="n" />}
       <span className="nm">{name}</span>
-      {size ? <span className="sz">{size}</span> : null}
+      {cleanSize ? <span className="sz">{cleanSize}</span> : <span className="sz" />}
+      <span className="ar" aria-hidden="true">
+        {external ? "↗" : "→"}
+      </span>
       {blurb ? <span className="bl">{blurb}</span> : null}
     </>
   );
 
   if (href && external) {
     return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cls}
-      >
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
         {body}
       </a>
     );

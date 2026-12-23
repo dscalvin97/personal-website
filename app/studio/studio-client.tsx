@@ -11,7 +11,6 @@ import { CommandButton } from "@/components/command-button";
 import { DirRow, PageHeader, Section, SpecList } from "@/components/page-parts";
 import { studio as baseStudio } from "@/lib/content";
 
-
 function asText(value: unknown): string {
   if (value == null) return "";
   if (typeof value === "string") return value;
@@ -43,9 +42,8 @@ function renderHtml(html: string) {
 }
 
 /**
- * /studio — Leo's reading-column rhythm: narrow prose sections
- * (narrow prop), one block CTA (HOVER 4 caret reveal), directory
- * rows for the index. Zero canvases in this build (see PR notes).
+ * /studio — reading-column rhythm, directory rows for the index,
+ * no canvases in this build.
  */
 export function StudioPageClient() {
   const preview = useCmsPreview();
@@ -63,10 +61,7 @@ export function StudioPageClient() {
       ) : null}
       <main id="main">
         <PageHeader index={s.index} eyebrow={s.eyebrow} title={s.title} lede={s.lede}>
-          <div
-            className="mt-7 flex flex-wrap items-center gap-4"
-            style={{ "--i": 3 } as React.CSSProperties}
-          >
+          <div className="mt-7 flex flex-wrap items-center gap-4">
             <CommandButton command="get_cv" />
           </div>
         </PageHeader>
@@ -84,6 +79,7 @@ export function StudioPageClient() {
           <div className="mt-6">
             <DirRow
               kind="dir"
+              n={asText(s.portfolioCard.n)}
               name={asText(s.portfolioCard.title)}
               size={asText(s.portfolioCard.meta)}
               blurb={asText(s.portfolioCard.body)}
@@ -97,11 +93,12 @@ export function StudioPageClient() {
         </Section>
 
         <Section label={asText(s.selectedLabel)} narrow>
-          <div className="space-y-3">
+          <div className="ledger">
             {(s.selected || []).map((item) => (
               <DirRow
                 key={asText(item.n)}
                 kind="dir"
+                n={asText(item.n)}
                 name={asText(item.title)}
                 size={asText(item.meta)}
                 blurb={asText(item.body)}

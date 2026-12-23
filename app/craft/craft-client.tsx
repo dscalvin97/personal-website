@@ -7,15 +7,9 @@ import {
   draftLabel,
   useCmsPreview,
 } from "@/components/cms-preview";
-import {
-  LinkLine,
-  PageHeader,
-  Section,
-  SpecList,
-} from "@/components/page-parts";
+import { LinkLine, PageHeader, Section, SpecList } from "@/components/page-parts";
 import { CommandButton } from "@/components/command-button";
 import { craft as baseCraft } from "@/lib/content";
-
 
 function asText(value: unknown): string {
   if (value == null) return "";
@@ -100,7 +94,7 @@ export function CraftPageClient() {
         <Section label={cr.contactLabel}>
           <div className="measure">
             <p>{renderHtml(cr.contactHtml)}</p>
-            <div className="mt-6 flex flex-wrap gap-4">
+            <div className="mt-6">
               <CommandButton command="shop_patterns" />
             </div>
           </div>

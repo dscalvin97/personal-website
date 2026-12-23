@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import {
   PreviewBanner,
   applyPreviewEducation,
@@ -28,7 +27,6 @@ import {
   siteMeta as baseSiteMeta,
   workPage as baseWorkPage,
 } from "@/lib/content";
-
 
 function asText(value: unknown): string {
   if (value == null) return "";
@@ -68,51 +66,19 @@ function renderHtml(html: string) {
 /**
  * /developer is the whole software story: the old /work content
  * (experience, highlights, education, tools, contact) is folded in
- * here — confirmed structural decision, four nav slots.
+ * here.
  */
 export function DeveloperPageClient() {
   const preview = useCmsPreview();
   const c = preview.payload?.collection;
 
-  const d = applyPreviewPage(
-    baseDeveloper,
-    preview.payload,
-    "developer",
-    preview.nonce
-  );
-  const workPage = applyPreviewPage(
-    baseWorkPage,
-    preview.payload,
-    "work-page",
-    preview.nonce
-  );
-  const profile = applyPreviewPage(
-    baseProfile,
-    preview.payload,
-    "profile",
-    preview.nonce
-  );
-  const skills = applyPreviewPage(
-    baseSkills,
-    preview.payload,
-    "skills",
-    preview.nonce
-  );
-  const siteMeta = applyPreviewPage(
-    baseSiteMeta,
-    preview.payload,
-    "site-meta",
-    preview.nonce
-  );
-  const achBase = {
-    items: baseAchievements.map((text) => ({ text })),
-  };
-  const achMerged = applyPreviewPage(
-    achBase,
-    preview.payload,
-    "achievements",
-    preview.nonce
-  );
+  const d = applyPreviewPage(baseDeveloper, preview.payload, "developer", preview.nonce);
+  const workPage = applyPreviewPage(baseWorkPage, preview.payload, "work-page", preview.nonce);
+  const profile = applyPreviewPage(baseProfile, preview.payload, "profile", preview.nonce);
+  const skills = applyPreviewPage(baseSkills, preview.payload, "skills", preview.nonce);
+  const siteMeta = applyPreviewPage(baseSiteMeta, preview.payload, "site-meta", preview.nonce);
+  const achBase = { items: baseAchievements.map((text) => ({ text })) };
+  const achMerged = applyPreviewPage(achBase, preview.payload, "achievements", preview.nonce);
   const achievements = (achMerged.items ?? []).map((i) => i.text);
 
   const roles = applyPreviewRoles(
@@ -149,18 +115,10 @@ export function DeveloperPageClient() {
         />
       ) : null}
       <main id="main">
-        <PageHeader
-          index={d.index}
-          eyebrow={d.eyebrow}
-          title={d.title}
-          lede={d.lede}
-        >
-          <div
-            className="mt-7 flex flex-wrap items-center gap-4"
-            style={{ "--i": 3 } as CSSProperties}
-          >
+        <PageHeader index={d.index} eyebrow={d.eyebrow} title={d.title} lede={d.lede}>
+          <div className="mt-7 flex flex-wrap items-center gap-4">
             <CommandButton command="get_cv" />
-            <p className="meta text-note">Updated {siteMeta.updatedAt}</p>
+            <p className="meta">Updated {siteMeta.updatedAt}</p>
           </div>
         </PageHeader>
 
@@ -173,11 +131,12 @@ export function DeveloperPageClient() {
         </Section>
 
         <Section label={d.casesLabel}>
-          <div className="space-y-3">
+          <div className="ledger">
             {(d.cases || []).map((cse) => (
               <DirRow
                 key={asText(cse.n)}
                 kind="file"
+                n={asText(cse.n)}
                 name={asText(cse.title)}
                 size={asText(cse.meta)}
                 blurb={asText(cse.body)}
@@ -189,12 +148,10 @@ export function DeveloperPageClient() {
         <Section label={workPage.sections.experience}>
           <div>
             {preview.mode && c === "roles" ? (
-              <div className="mb-6 border-2 border-copper bg-copper/10 p-5">
-                <p className="meta text-copper">Draft role (live preview)</p>
+              <div className="mb-8 border border-hairline bg-raised p-6">
+                <p className="meta text-accent">draft role · live preview</p>
                 {(() => {
-                  const draft = normalizeRoleEntry(
-                    preview.payload!.entry
-                  ) as {
+                  const draft = normalizeRoleEntry(preview.payload!.entry) as {
                     company: string;
                     title: string;
                     period: string;
@@ -204,35 +161,22 @@ export function DeveloperPageClient() {
                   };
                   return (
                     <>
-                      <h3 className="mt-2 text-2xl font-black text-paper uppercase">
+                      <h3 className="mt-3 text-xl font-semibold text-fg">
                         {draft.company || (
-                          <span className="text-note">
+                          <span className="text-fg-3">
                             (no company — keys:{" "}
-                            {Object.keys(preview.payload!.entry || {}).join(
-                              ", "
-                            ) || "none"}
-                            )
+                            {Object.keys(preview.payload!.entry || {}).join(", ") || "none"})
                           </span>
                         )}
                       </h3>
-                      <p className="text-brass">{draft.title}</p>
-                      <p className="meta mt-1 text-note">
-                        {[draft.period, draft.location]
-                          .filter(Boolean)
-                          .join(" · ")}
+                      <p className="text-sm text-fg-2">{draft.title}</p>
+                      <p className="meta mt-1">
+                        {[draft.period, draft.location].filter(Boolean).join(" · ")}
                       </p>
-                      <p className="measure mt-3 text-sm text-paper/85">
-                        {draft.summary}
-                      </p>
-                      <ul className="mt-3 space-y-1.5">
+                      <p className="measure mt-3 text-sm">{draft.summary}</p>
+                      <ul className="bullets">
                         {draft.highlights.map((h) => (
-                          <li
-                            key={h}
-                            className="flex gap-2 text-sm text-note"
-                          >
-                            <span className="mt-2 h-px w-4 shrink-0 bg-copper" />
-                            <span>{h}</span>
-                          </li>
+                          <li key={h}>{h}</li>
                         ))}
                       </ul>
                     </>
@@ -240,37 +184,33 @@ export function DeveloperPageClient() {
                 })()}
               </div>
             ) : null}
+
             {roles.map((role, i) => (
-              <div
+              <article
                 key={String(role.slug ?? role.id ?? role.company ?? i)}
-                className="reveal border-t py-8 first:border-t-0 first:pt-0"
+                className="role reveal"
               >
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                <div className="role-top">
                   <div>
-                    <p className="meta text-copper">
+                    <p className="role-period">
                       {String(i + 1).padStart(2, "0")} · {role.period}
                     </p>
-                    <h3 className="mt-2 text-3xl leading-tight font-black text-paper uppercase sm:text-4xl">
+                    <h3 className="role-company">
                       {role.company}
                       {role.__draft ? (
-                        <span className="ml-2 align-middle font-mono text-[0.65rem] tracking-[0.16em] text-copper uppercase">
+                        <span className="ml-2 align-middle font-mono text-[0.6rem] text-accent">
                           draft
                         </span>
                       ) : null}
                     </h3>
-                    <p className="mt-1 text-base text-brass">{role.title}</p>
+                    <p className="role-title">{role.title}</p>
                   </div>
-                  <p className="meta text-note sm:text-right">
+                  <p className="role-place">
                     {role.location}
                     {role.href ? (
                       <>
                         <br />
-                        <a
-                          href={role.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-note transition-colors hover:text-brass"
-                        >
+                        <a href={role.href} target="_blank" rel="noopener noreferrer">
                           site ↗
                         </a>
                       </>
@@ -278,35 +218,21 @@ export function DeveloperPageClient() {
                   </p>
                 </div>
 
-                <p className="measure mt-5">{role.summary}</p>
+                <p className="role-summary">{role.summary}</p>
 
-                <ul className="mt-5 space-y-3">
-                  {(Array.isArray(role.highlights) ? role.highlights : []).map(
-                    (raw) => {
-                      const item =
-                        typeof raw === "string"
-                          ? raw
-                          : String(
-                              (raw as { item?: unknown; text?: unknown })
-                                .item ??
-                                (raw as { text?: unknown }).text ??
-                                ""
-                            );
-                      if (!item) return null;
-                      return (
-                        <li
-                          key={item}
-                          className="flex gap-3 text-sm leading-relaxed text-paper/85"
-                        >
-                          <span
-                            className="mt-2 h-px w-5 shrink-0 bg-copper"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      );
-                    }
-                  )}
+                <ul className="bullets">
+                  {(Array.isArray(role.highlights) ? role.highlights : []).map((raw) => {
+                    const item =
+                      typeof raw === "string"
+                        ? raw
+                        : String(
+                            (raw as { item?: unknown; text?: unknown }).item ??
+                              (raw as { text?: unknown }).text ??
+                              ""
+                          );
+                    if (!item) return null;
+                    return <li key={item}>{item}</li>;
+                  })}
                 </ul>
 
                 {(() => {
@@ -316,8 +242,7 @@ export function DeveloperPageClient() {
                           typeof raw === "string"
                             ? raw
                             : String(
-                                (raw as { item?: unknown; text?: unknown })
-                                  .item ??
+                                (raw as { item?: unknown; text?: unknown }).item ??
                                   (raw as { text?: unknown }).text ??
                                   ""
                               )
@@ -325,42 +250,36 @@ export function DeveloperPageClient() {
                         .filter(Boolean)
                     : [];
                   return tech.length ? (
-                    <p className="meta mt-4 text-note">{tech.join("  ·  ")}</p>
+                    <p className="tagline">{tech.join("  ·  ")}</p>
                   ) : null;
                 })()}
-              </div>
+              </article>
             ))}
           </div>
         </Section>
 
         <Section label={workPage.sections.highlights}>
-          <ul className="space-y-4">
+          <ul className="bullets max-w-none">
             {achievements.map((item) => (
-              <li
-                key={item}
-                className="reveal flex gap-3 border-b pb-4 text-base leading-relaxed text-paper/90 last:border-b-0"
-              >
-                <span className="meta mt-1 text-copper" aria-hidden="true">
-                  ✓
-                </span>
-                <span>{item}</span>
+              <li key={item} className="reveal">
+                {item}
               </li>
             ))}
           </ul>
         </Section>
 
         <Section label={workPage.sections.education}>
-          <div className="divide-y border-y">
+          <div className="border-t border-hairline">
             {education.map((item) => (
               <div
                 key={String(item.slug ?? item.credential)}
-                className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                className="edu-row"
               >
                 <div>
-                  <p className="text-base text-paper">{item.credential}</p>
-                  <p className="mt-0.5 text-sm text-note">{item.school}</p>
+                  <p className="edu-credential">{item.credential}</p>
+                  <p className="edu-school">{item.school}</p>
                 </div>
-                <span className="meta text-note">{item.year}</span>
+                <span className="meta">{item.year}</span>
               </div>
             ))}
           </div>
@@ -376,7 +295,7 @@ export function DeveloperPageClient() {
               {skills.languages}. {skills.web}. {skills.data}. {skills.cloud}.{" "}
               {skills.creative}.
             </p>
-            <p className="meta mt-4 text-note">{workPage.toolsNote}</p>
+            <p className="meta mt-4">{workPage.toolsNote}</p>
             <div className="mt-6">
               <CommandButton command="get_cv" />
             </div>
@@ -388,8 +307,8 @@ export function DeveloperPageClient() {
             <p>
               {profile.name} · {profile.location}
             </p>
-            <p className="meta mt-2 text-note">{profile.email}</p>
-            <div className="mt-6 flex flex-wrap gap-4">
+            <p className="meta mt-2">{profile.email}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
               <CommandButton command="mail_calvin" />
               <CommandButton command="copy_email" />
             </div>

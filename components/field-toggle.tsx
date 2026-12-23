@@ -32,9 +32,6 @@ export function FieldToggle() {
           }
         }}
       />
-      <span className="tr" aria-hidden="true">
-        <i />
-      </span>
       <span className="lb">bg=dots</span>
     </label>
   );

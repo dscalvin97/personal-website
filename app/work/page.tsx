@@ -15,17 +15,12 @@ export default function WorkPage() {
   return (
     <main id="main">
       <meta httpEquiv="refresh" content="0;url=/developer/" />
-      <div className="mx-auto w-full max-w-4xl px-5 pt-12 pb-20 sm:pt-16">
-        <p className="kicker">moved</p>
-        <h1 className="mt-6 text-[clamp(2.2rem,6vw,4.25rem)] leading-[0.98] font-black tracking-[-0.02em] text-lime uppercase">
-          Work lives under Software now
-        </h1>
-        <p className="measure mt-6 text-paper/85">
+      <div className="shell page-head">
+        <p className="eyebrow">moved</p>
+        <h1 className="page-title">Work lives under Software now.</h1>
+        <p className="page-lede">
           Roles, education, highlights, and the full timeline are on the{" "}
-          <a
-            href="/developer/"
-            className="text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper"
-          >
+          <a href="/developer/" className="link">
             software page
           </a>
           .

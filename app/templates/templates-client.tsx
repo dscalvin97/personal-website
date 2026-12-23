@@ -7,7 +7,7 @@ import {
   draftLabel,
   useCmsPreview,
 } from "@/components/cms-preview";
-import { DirRow, PageHeader, Section } from "@/components/page-parts";
+import { PageHeader, Section } from "@/components/page-parts";
 import { templates as baseTemplates } from "@/lib/content";
 
 type TemplateItem = {
@@ -33,18 +33,14 @@ function asItems(value: unknown): TemplateItem[] {
       ...t,
       stack: Array.isArray(t.stack)
         ? t.stack
-            .map((s) => (typeof s === "string" ? s : String((s as { item?: string })?.item ?? "")))
+            .map((s) =>
+              typeof s === "string" ? s : String((s as { item?: string })?.item ?? "")
+            )
             .filter(Boolean)
         : [],
     }));
 }
 
-/**
- * /templates — Leo's bare Rauno index rhythm: no thumbnails, just
- * CARD 2 directory rows (name, meta, one-line what-it-is) and the
- * two real links per entry. Command names follow the team's
- * verb_object rule (copy round §6).
- */
 export function TemplatesPageClient() {
   const preview = useCmsPreview();
   const c = preview.payload?.collection;
@@ -68,36 +64,52 @@ export function TemplatesPageClient() {
         />
 
         <Section label={t.catalogLabel}>
-          <div className="space-y-4">
+          <div className="template-list">
             {items.map((item) => (
-              <div key={item.name}>
-                <DirRow
-                  kind="dir"
-                  name={item.name}
-                  size={[...item.stack, item.meta].filter(Boolean).join(" · ")}
-                  blurb={[item.tagline, item.description]
-                    .filter(Boolean)
-                    .join(" ")}
-                />
-                <div className="mt-1 flex flex-wrap gap-5 px-3 font-mono text-xs">
+              <article key={item.name} className="template-entry">
+                {item.image ? (
                   <a
                     href={item.useUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-grn hover:bg-lime hover:text-blk focus-visible:bg-lime focus-visible:text-blk"
+                    className="template-shot"
+                    tabIndex={-1}
+                    aria-hidden="true"
                   >
-                    use_template ↗
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      width={1200}
+                      height={630}
+                      loading="lazy"
+                    />
                   </a>
-                  <a
-                    href={item.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-grn hover:bg-lime hover:text-blk focus-visible:bg-lime focus-visible:text-blk"
-                  >
-                    view_repo ↗
-                  </a>
+                ) : null}
+                <div className="template-body">
+                  <div className="template-title-row">
+                    <h3 className="template-name">{item.name}</h3>
+                    <span className="meta">
+                      {[...item.stack, item.meta].filter(Boolean).join(" · ")}
+                    </span>
+                  </div>
+                  <p className="template-tagline">{item.tagline}</p>
+                  {item.description ? (
+                    <p className="template-desc">{item.description}</p>
+                  ) : null}
+                  <div className="template-links">
+                    <a
+                      href={item.useUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      use_template ↗
+                    </a>
+                    <a href={item.repo} target="_blank" rel="noopener noreferrer">
+                      view_repo ↗
+                    </a>
+                  </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </Section>

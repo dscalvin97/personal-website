@@ -35,15 +35,13 @@ export function CommandButton({ command }: { command: Command }) {
   }
 
   const prompt = <span className="p">&gt;</span>;
+  const variant =
+    command === "get_cv" ? " primary" : command === "shop_patterns" ? "" : " quiet";
 
   if (command === "copy_email") {
     return (
       <>
-        <button
-          type="button"
-          onClick={copyEmail}
-          className={`cmd${copied ? " stamped" : ""}`}
-        >
+        <button type="button" onClick={copyEmail} className={`cmd${variant}`}>
           {prompt} {copied ? "copied ✓" : "copy_email"}
         </button>
         {/* 4.1.3 status message: the stamp alone is visual-only feedback */}
@@ -57,7 +55,7 @@ export function CommandButton({ command }: { command: Command }) {
   if (command === "get_cv") {
     return (
       <a
-        className="cmd"
+        className={`cmd${variant}`}
         href={profile.resumePdf}
         download="Calvin-Dsouza-Resume.pdf"
       >
@@ -69,7 +67,7 @@ export function CommandButton({ command }: { command: Command }) {
   if (command === "shop_patterns") {
     return (
       <a
-        className="cmd"
+        className={`cmd${variant}`}
         href={profile.links.gumroad}
         target="_blank"
         rel="noopener noreferrer"
@@ -80,7 +78,7 @@ export function CommandButton({ command }: { command: Command }) {
   }
 
   return (
-    <a className="cmd" href={`mailto:${profile.email}`}>
+    <a className={`cmd${variant}`} href={`mailto:${profile.email}`}>
       {prompt} mail_calvin
     </a>
   );
