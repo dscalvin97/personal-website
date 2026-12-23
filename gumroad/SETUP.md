@@ -1,5 +1,8 @@
 # Gumroad setup — crochet patterns only
 
+The storefront page source is `profile.html`. Preview and update workflow:
+[README.md](README.md). The page is dependency-free (inline CSS, zero JS).
+
 ## Profile (Settings → Profile)
 - **Name:** Calvin Dsouza
 - **Bio:** `Crochet patterns from a developer who thinks in topology. Clear PDFs, honest skill levels, and no filler.`
@@ -38,4 +41,7 @@ Create each pattern as a Gumroad product (digital download, PDF):
 Do **not** embed buy buttons in the profile HTML — link to product pages only (Gumroad sandbox rules).
 
 ## Auth needed
-API token or device-login before any of the `gumroad user …` commands can run from this server.
+
+API token or device-login before any of the `gumroad user …` commands can run
+from this server. The CLI is not currently installed here; the profile page can
+still be developed and previewed locally without it.

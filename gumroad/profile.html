@@ -5,141 +5,488 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Calvin Dsouza — Crochet Patterns</title>
   <meta name="description" content="Crochet patterns by Calvin Dsouza. Clear PDFs for makers who want structure without the fluff." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            ink: "#0f0e0c",
-            bone: "#f4efe6",
-            yarn: "#e8a87c",
-            sage: "#7fb3a3",
-            coral: "#ff6b4a",
-            line: "#2c2720",
-          },
-          fontFamily: {
-            display: ["Fraunces", "Georgia", "serif"],
-            body: ["Geist", "system-ui", "sans-serif"],
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    html { color-scheme: light dark; }
-    body { font-family: Geist, system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      color-scheme: light;
+      --bg: #f6f1e7;
+      --surface: #fbf7ef;
+      --ink: #211d18;
+      --ink-2: #4f493f;
+      --ink-3: #7a7264;
+      --line: #ded5c4;
+      --line-strong: #c4b8a2;
+      --accent: #963a4d;
+      --accent-ink: #fbf7ef;
+      --warm: #a3542a;
+      --display: "Fraunces", Georgia, serif;
+      --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #14110e;
+        --surface: #1a1612;
+        --ink: #ece6da;
+        --ink-2: #b3ab9c;
+        --ink-3: #857d6f;
+        --line: #302a22;
+        --line-strong: #443b30;
+        --accent: #e8a0b4;
+        --accent-ink: #14110e;
+        --warm: #e8a87c;
+      }
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .shell {
+      width: 100%;
+      max-width: 860px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      z-index: 10;
+    }
+    .skip:focus { left: 24px; top: 16px; }
+
+    /* masthead */
+    .mast { border-bottom: 1px solid var(--line); }
+    .mast .shell {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      padding-block: 10px;
+    }
+    .brand {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand .mark { color: var(--accent); }
+    .brand .tld { color: var(--ink-3); }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+    }
+    .nav a {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .nav a:hover { color: var(--ink); border-bottom-color: var(--line-strong); }
+
+    /* hero */
+    .hero { padding-block: 72px 56px; }
+    .eyebrow {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .01em;
+      color: var(--accent);
+    }
+    .hero h1 {
+      margin: 20px 0 0;
+      max-width: 15ch;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(2.75rem, 7.5vw, 4.75rem);
+      line-height: 1.02;
+      letter-spacing: -.03em;
+    }
+    .hero h1 span { display: block; color: var(--accent); }
+    .lede {
+      margin: 24px 0 0;
+      max-width: 36rem;
+      font-size: 17px;
+      color: var(--ink-2);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 12px;
+      margin-top: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .btn:hover { background: var(--surface); border-color: var(--ink-3); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn.primary:hover {
+      background: color-mix(in oklab, var(--accent) 88%, var(--ink));
+      border-color: transparent;
+    }
+    .note {
+      margin: 20px 0 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* the stitch divider is the shop's signature, borrowed from the craft page */
     .stitch {
-      height: 1px;
-      background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 12px);
-      opacity: 0.35;
+      height: 6px;
+      background-image: repeating-linear-gradient(90deg, var(--accent) 0 5px, transparent 5px 13px);
+      opacity: .5;
+    }
+
+    /* sections */
+    .section { padding-block: 52px; border-bottom: 1px solid var(--line); }
+    .section:last-of-type { border-bottom: 0; }
+    .sec-head { margin-bottom: 24px; }
+    .label {
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+    }
+    .section > .shell > p.intro {
+      margin: 0 0 24px;
+      max-width: 40rem;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    /* pattern card: dashed = a paper pattern, not a SaaS card */
+    .pattern {
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      padding: 22px;
+    }
+    .pattern-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+    .pattern-top .status { color: var(--accent); }
+    .pattern h3 {
+      margin: 12px 0 0;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 26px;
+      letter-spacing: -.015em;
+      line-height: 1.15;
+    }
+    .pattern p {
+      margin: 10px 0 0;
+      max-width: 40rem;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+    .pattern a {
+      display: inline-block;
+      margin-top: 16px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid currentColor;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .pattern a:hover { color: var(--ink); }
+
+    /* numbered steps */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      max-width: 44rem;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+    .steps .n { font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
+    .steps a { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+    .steps a:hover { color: var(--accent); }
+
+    /* about */
+    .prose { max-width: 38rem; }
+    .prose p { margin: 0 0 14px; color: var(--ink-2); }
+    .prose p:last-child { margin-bottom: 0; }
+    .facts {
+      margin: 24px 0 0;
+      max-width: 38rem;
+      border-top: 1px solid var(--line);
+    }
+    .facts div {
+      display: grid;
+      grid-template-columns: 8rem 1fr;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .facts dt { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
+    .facts dd { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+    @media (max-width: 559px) {
+      .facts div { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    /* contact */
+    .contact-box {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 24px;
+    }
+    .contact-box h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      letter-spacing: -.02em;
+    }
+    .contact-box p { margin: 10px 0 0; color: var(--ink-2); font-size: 14.5px; }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 18px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .contact-links a {
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .contact-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* footer */
+    .foot {
+      border-top: 1px solid var(--line);
+      padding-block: 28px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+    }
+    .foot .shell {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px 20px;
+      flex-wrap: wrap;
+    }
+    .foot p { margin: 0; }
+    .foot a {
+      text-decoration: none;
+      border-bottom: 1px solid var(--line-strong);
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .foot a:hover { color: var(--accent); border-color: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
-<body class="bg-bone text-ink dark:bg-ink dark:text-bone antialiased">
-  <header class="border-b border-black/10 dark:border-white/10">
-    <div class="mx-auto flex max-w-3xl items-center justify-between px-5 py-4">
-      <p class="font-display text-lg tracking-tight">Calvin Dsouza</p>
-      <nav class="flex gap-4 text-sm">
-        <a class="hover:text-yarn" href="#patterns">Patterns</a>
-        <a class="hover:text-yarn" href="#about">About</a>
-        <a class="hover:text-yarn" href="#how">How patterns work</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="mast">
+    <div class="shell">
+      <a class="brand" href="https://calvin.makes.fyi/">
+        <span class="mark">$</span> calvin.makes<span class="tld">.fyi</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#patterns">Patterns</a>
+        <a href="#how">How they work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-3xl px-5">
-    <section class="py-14 sm:py-20">
-      <p class="font-mono text-[0.7rem] tracking-[0.18em] uppercase opacity-60">Crochet patterns</p>
-      <h1 class="mt-3 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-        Patterns with structure.<br />
-        <span class="text-yarn">Yarn without the fluff.</span>
-      </h1>
-      <p class="mt-5 max-w-xl text-base leading-relaxed opacity-80 sm:text-lg">
-        I write crochet patterns the way I wish software docs were written:
-        clear steps, honest skill levels, and nothing you have to guess.
-      </p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="#patterns" class="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bone dark:bg-bone dark:text-ink">
-          Browse patterns
-        </a>
-        <a href="https://calvin.makes.fyi/" class="rounded-full border border-current/20 px-5 py-2.5 text-sm" target="_blank" rel="noopener">
-          More about me
-        </a>
-      </div>
-    </section>
-
-    <div class="stitch text-ink dark:text-bone" aria-hidden="true"></div>
-
-    <section id="patterns" class="py-12">
-      <h2 class="font-display text-2xl tracking-tight sm:text-3xl">Patterns</h2>
-      <p class="mt-3 max-w-xl opacity-75">
-        Each listing is a downloadable PDF pattern. Open the product page on Gumroad for price, preview, and checkout.
-      </p>
-      <div class="mt-8 grid gap-4 sm:grid-cols-2">
-        <article class="rounded-2xl border border-current/10 p-5">
-          <p class="font-mono text-[0.65rem] tracking-wide uppercase opacity-60">Coming soon</p>
-          <h3 class="mt-2 font-display text-xl">First pattern drop</h3>
-          <p class="mt-2 text-sm opacity-75">
-            Amigurumi and homeware patterns will live here. Each product page has the full details and buy button.
-          </p>
-        </article>
-        <article class="rounded-2xl border border-current/10 p-5">
-          <p class="font-mono text-[0.65rem] tracking-wide uppercase opacity-60">Storefront</p>
-          <h3 class="mt-2 font-display text-xl">All products</h3>
-          <p class="mt-2 text-sm opacity-75">
-            Everything I’m selling on Gumroad shows up in your account’s product list on this profile once published.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <div class="stitch text-ink dark:text-bone" aria-hidden="true"></div>
-
-    <section id="about" class="py-12">
-      <h2 class="font-display text-2xl tracking-tight sm:text-3xl">About</h2>
-      <div class="mt-4 space-y-4 text-sm leading-relaxed opacity-80 sm:text-base">
-        <p>
-          I’m Calvin — fullstack developer by day, 3D nerd on the side, and a crocheter who takes tension and topology personally.
+  <main id="main">
+    <section class="hero">
+      <div class="shell">
+        <p class="eyebrow">crochet patterns · pdf · mumbai</p>
+        <h1>Patterns with structure. <span>Yarn without the fluff.</span></h1>
+        <p class="lede">
+          I write crochet patterns the way I wish software docs were written:
+          clear steps, honest skill levels, and nothing you have to guess.
         </p>
-        <p>
-          Patterns here are written for people who want to finish a project without decoding a wall of abbreviations. If a step matters, it’s in the PDF. If it doesn’t, it isn’t.
-        </p>
+        <div class="actions">
+          <a class="btn primary" href="#patterns">See the shelf</a>
+          <a class="btn" href="https://calvin.makes.fyi/craft/">More about me</a>
+        </div>
+        <p class="note">Digital PDFs · checkout and instant download on Gumroad</p>
       </div>
     </section>
 
-    <div class="stitch text-ink dark:text-bone" aria-hidden="true"></div>
+    <div class="stitch" aria-hidden="true"></div>
 
-    <section id="how" class="py-12">
-      <h2 class="font-display text-2xl tracking-tight sm:text-3xl">How patterns work</h2>
-      <ul class="mt-5 space-y-3 text-sm opacity-80 sm:text-base">
-        <li class="flex gap-3"><span class="mt-2 h-px w-4 shrink-0 bg-yarn" aria-hidden="true"></span><span>Buy on Gumroad — PDF download after checkout.</span></li>
-        <li class="flex gap-3"><span class="mt-2 h-px w-4 shrink-0 bg-yarn" aria-hidden="true"></span><span>Skill level, materials, and gauge up front — not buried on page 9.</span></li>
-        <li class="flex gap-3"><span class="mt-2 h-px w-4 shrink-0 bg-yarn" aria-hidden="true"></span><span>US terms by default; notes when I use UK terms.</span></li>
-        <li class="flex gap-3"><span class="mt-2 h-px w-4 shrink-0 bg-yarn" aria-hidden="true"></span><span>Questions? Find me on <a class="underline underline-offset-4 hover:text-yarn" href="https://www.linkedin.com/in/dscalvin" target="_blank" rel="noopener">LinkedIn</a> or <a class="underline underline-offset-4 hover:text-yarn" href="https://calvin.makes.fyi/" target="_blank" rel="noopener">calvin.makes.fyi</a>.</span></li>
-      </ul>
+    <section class="section" id="patterns">
+      <div class="shell">
+        <div class="sec-head">
+          <p class="label">01 / the shelf</p>
+          <h2>Patterns</h2>
+        </div>
+        <p class="intro">
+          Each listing is a downloadable PDF. Price, preview and checkout live
+          on the Gumroad product page.
+        </p>
+
+        <!-- Duplicate .pattern per product once it is published, and link the
+             title to its Gumroad product URL. No embedded buy buttons. -->
+        <article class="pattern">
+          <div class="pattern-top">
+            <span>first drop</span>
+            <span class="status">in progress</span>
+          </div>
+          <h3>Amigurumi &amp; homeware</h3>
+          <p>
+            The first pattern is being written now. It will land here with the
+            skill level, materials, gauge and full stitch count up front.
+          </p>
+          <a href="#how">Read how I write patterns →</a>
+        </article>
+      </div>
+    </section>
+
+    <div class="stitch" aria-hidden="true"></div>
+
+    <section class="section" id="how">
+      <div class="shell">
+        <div class="sec-head">
+          <p class="label">02 / how</p>
+          <h2>How these patterns work</h2>
+        </div>
+        <ol class="steps">
+          <li><span class="n">01</span><span>Buy on Gumroad. The PDF downloads after checkout.</span></li>
+          <li><span class="n">02</span><span>Skill level, materials, hook, gauge and finished size are up front, not buried on page 9.</span></li>
+          <li><span class="n">03</span><span>US terms by default; UK terms are called out when I use them.</span></li>
+          <li><span class="n">04</span><span>Stuck on a row? <a href="mailto:dscalvin97@gmail.com">Email me</a> with the pattern name and where you got stuck.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="stitch" aria-hidden="true"></div>
+
+    <section class="section" id="about">
+      <div class="shell">
+        <div class="sec-head">
+          <p class="label">03 / about</p>
+          <h2>Calvin</h2>
+        </div>
+        <div class="prose">
+          <p>
+            I’m Calvin — fullstack developer by day, 3D nerd on the side, and a
+            crocheter who takes tension and topology personally.
+          </p>
+          <p>
+            Patterns here are written for people who want to finish a project
+            without decoding a wall of abbreviations. If a step matters, it’s in
+            the PDF. If it doesn’t, it isn’t.
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Based</dt><dd>Mumbai, India</dd></div>
+          <div><dt>Making</dt><dd>Amigurumi, homeware, and whatever keeps my hands busy</dd></div>
+          <div><dt>Also</dt><dd>Fullstack software and 3D</dd></div>
+          <div><dt>Terms</dt><dd>US crochet terms by default; UK called out</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="stitch" aria-hidden="true"></div>
+
+    <section class="section" id="contact">
+      <div class="shell">
+        <div class="contact-box">
+          <h2>Say hello</h2>
+          <p>Pattern questions, commissions, or a row you can’t unsee?</p>
+          <div class="contact-links">
+            <a href="mailto:dscalvin97@gmail.com">dscalvin97@gmail.com</a>
+            <a href="https://www.linkedin.com/in/dscalvin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://calvin.makes.fyi/" target="_blank" rel="noopener noreferrer">calvin.makes.fyi ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="border-t border-black/10 py-8 dark:border-white/10">
-    <div class="mx-auto flex max-w-3xl flex-col gap-3 px-5 text-sm opacity-70 sm:flex-row sm:items-center sm:justify-between">
-      <p>© <span id="y"></span> Calvin Dsouza · crochet patterns</p>
-      <p class="flex gap-4">
-        <a class="hover:text-yarn" href="https://calvin.makes.fyi/" target="_blank" rel="noopener">Website</a>
-        <a class="hover:text-yarn" href="https://github.com/dscalvin97" target="_blank" rel="noopener">GitHub</a>
-        <a class="hover:text-yarn" href="https://www.linkedin.com/in/dscalvin" target="_blank" rel="noopener">LinkedIn</a>
+  <footer class="foot">
+    <div class="shell">
+      <p>© Calvin Dsouza · crochet patterns</p>
+      <p>
+        <a href="https://calvin.makes.fyi/" target="_blank" rel="noopener noreferrer">Website</a> ·
+        <a href="https://github.com/dscalvin97" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/dscalvin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </p>
     </div>
   </footer>
-  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
-  <script>
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      document.documentElement.classList.add("dark");
-    }
-  </script>
 </body>
 </html>
