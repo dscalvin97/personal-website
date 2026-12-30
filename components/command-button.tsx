@@ -7,7 +7,7 @@ import { profile } from "@/lib/content";
 export type Command = "get_cv" | "mail_calvin" | "copy_email";
 
 /**
- * Command bar: one primary action, quiet text actions for the rest.
+ * Action buttons: one primary (the CV), quiet outlined for the rest.
  * copy_email confirms by swapping its own label to "copied" (and a
  * visually hidden status), so it still works with motion off.
  */
@@ -33,16 +33,15 @@ export function CommandButton({ command }: { command: Command }) {
     timer.current = window.setTimeout(() => setCopied(false), 1600);
   }
 
-  const prompt = <span className="p">&gt;</span>;
-  const variant = command === "get_cv" ? " primary" : " quiet";
+  const variant = command === "get_cv" ? " btn-primary" : " btn-quiet";
 
   if (command === "copy_email") {
     return (
       <>
-        <button type="button" onClick={copyEmail} className={`cmd${variant}`}>
-          {prompt} {copied ? "copied ✓" : "copy_email"}
+        <button type="button" onClick={copyEmail} className={`btn${variant}`}>
+          {copied ? "copied" : "Copy email"}
         </button>
-        {/* 4.1.3 status message: the stamp alone is visual-only feedback */}
+        {/* 4.1.3 status message: the label swap alone is visual-only feedback */}
         <span role="status" className="sr-only">
           {copied ? "Email copied to clipboard" : ""}
         </span>
@@ -53,18 +52,18 @@ export function CommandButton({ command }: { command: Command }) {
   if (command === "get_cv") {
     return (
       <a
-        className={`cmd${variant}`}
+        className={`btn${variant}`}
         href={profile.resumePdf}
         download="Calvin-Dsouza-Resume.pdf"
       >
-        {prompt} get_cv
+        Download the CV
       </a>
     );
   }
 
   return (
-    <a className={`cmd${variant}`} href={`mailto:${profile.email}`}>
-      {prompt} mail_calvin
+    <a className={`btn${variant}`} href={`mailto:${profile.email}`}>
+      Email Calvin
     </a>
   );
 }

@@ -4,9 +4,9 @@
   "title": "3D Artist (Contract)",
   "period": "May 2018 – Aug 2018",
   "location": "Mumbai, India",
-  "summary": "Browser-based 3D product visualization via the Sketchfab Viewer API.",
+  "summary": "Browser-based product review: clients inspect 3D models without installing anything.",
   "highlights": [
-    "POC 3D model viewer web app using Sketchfab Viewer API for client product review"
+    "3D model viewer POC built on the Sketchfab Viewer API"
   ],
   "tech": [
     "Sketchfab API"

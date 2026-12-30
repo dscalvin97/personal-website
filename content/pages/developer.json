@@ -1,14 +1,14 @@
 {
   "index": "01",
   "eyebrow": "Software",
-  "title": "Software that holds up after launch.",
-  "lede": "Fullstack product work with readable defaults, honest performance, and deployments that don’t need a prayer.",
+  "title": "Fullstack product work, end to end.",
+  "lede": "Fullstack product work across web products, internal tools, and CMS — from the data model to the reverse proxy.",
   "howLabel": "How I work",
   "how": [
-    "Own the feature from the data shape to the reverse proxy. Prefer boring reliability over clever demos. If it loads slow, that’s a bug.",
-    "At Fynd I shipped across eight products and built pipelines that generated six figures of training data. At Snapwork I led delivery for GCash. At Kolors, software that has to coexist with firmware and home automation."
+    "I own a feature from the data shape to the reverse proxy. Straightforward, reliable implementations over clever ones. If it loads slowly, that is a bug.",
+    "At Fynd I shipped features across eight products and built the pipelines behind 100,000+ captioned training images. At Snapwork I led a two-developer team on GCash. At Kolors the software has to coexist with firmware and home automation."
   ],
-  "casesLabel": "Case files",
+  "casesLabel": "Selected work",
   "cases": [
     {
       "n": "01",
@@ -18,21 +18,21 @@
     },
     {
       "n": "02",
-      "title": "Eight products, one engineer",
+      "title": "Features across eight products",
       "meta": "Fynd · Next.js · Node",
-      "body": "Fullstack features across Pixelbin, Erase.bg, Upscale.media and others — frontend and backend."
+      "body": "Frontend and backend features across Pixelbin, Erase.bg, Upscale.media and more, delivered on my own."
     },
     {
       "n": "03",
-      "title": "Localization without a dev ticket",
+      "title": "Multilingual CMS",
       "meta": "Fynd · Strapi",
-      "body": "CMS for 20+ languages with live shared UI updates. Content teams ship without waiting on engineering."
+      "body": "A Strapi CMS covering 20+ languages with real-time shared UI updates, so content changes ship without a code deploy."
     },
     {
       "n": "04",
-      "title": "GCash delivery",
+      "title": "Leading development for GCash",
       "meta": "Snapwork · Team lead",
-      "body": "Led two developers on client-facing fullstack work. Reusable components and API patterns."
+      "body": "Led two developers on client-facing fullstack work — task delegation, code review, and delivery."
     }
   ],
   "stackLabel": "Stack",
@@ -54,11 +54,11 @@
       "v": "GCP, AWS (S3, CloudFront, EC2, Lambda), Docker"
     },
     {
-      "k": "Also",
+      "k": "Practice",
       "v": "REST APIs, multilingual CMS, AI image pipelines"
     }
   ],
   "furtherLabel": "Further",
-  "furtherHtml": "3D work on the <a href=\"/studio/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">studio page</a>. LinkedIn: <a href=\"https://www.linkedin.com/in/dscalvin\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">dscalvin</a>.",
-  "metaDescription": "Calvin Dsouza — fullstack developer. Web apps, APIs, CMS, performance."
+  "furtherHtml": "3D work on the <a href=\"/studio/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">studio page</a>, patterns on the <a href=\"/craft/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">crochet page</a>, and LinkedIn: <a href=\"https://www.linkedin.com/in/dscalvin\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">dscalvin</a>.",
+  "metaDescription": "Calvin Dsouza, fullstack developer in Mumbai: pipelines, CMS, and product work from Fynd, Snapwork, and Kolors, from data model to reverse proxy."
 }

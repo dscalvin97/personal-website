@@ -7,30 +7,16 @@ import {
   draftLabel,
   useCmsPreview,
 } from "@/components/cms-preview";
-import { CommandButton } from "@/components/command-button";
-import { DirRow, PageHeader, Section, SpecList } from "@/components/page-parts";
+import { IndexRow, PageHeader, Section, SpecList } from "@/components/page-parts";
 import { studio as baseStudio } from "@/lib/content";
-
-function asText(value: unknown): string {
-  if (value == null) return "";
-  if (typeof value === "string") return value;
-  if (typeof value === "object") {
-    const o = value as { item?: unknown; text?: unknown; k?: unknown; v?: unknown };
-    return String(o.item ?? o.text ?? o.k ?? "");
-  }
-  return String(value);
-}
 
 function asSpecList(value: unknown): { k: string; v: string }[] {
   if (!Array.isArray(value)) return [];
   return value
     .map((row) => {
       if (row && typeof row === "object") {
-        const o = row as { k?: unknown; v?: unknown; item?: unknown; text?: unknown };
-        return {
-          k: asText(o.k ?? o.item ?? o.text),
-          v: asText(o.v ?? o.text ?? ""),
-        };
+        const o = row as { k?: unknown; v?: unknown };
+        return { k: String(o.k ?? ""), v: String(o.v ?? "") };
       }
       return null;
     })
@@ -42,14 +28,13 @@ function renderHtml(html: string) {
 }
 
 /**
- * /studio — reading-column rhythm, directory rows for the index,
- * no canvases in this build.
+ * /studio — same ledger shell: header, portfolio row out to BlendKit,
+ * practice spec list, selected work as index rows, related links.
  */
 export function StudioPageClient() {
   const preview = useCmsPreview();
   const c = preview.payload?.collection;
   const s = applyPreviewPage(baseStudio, preview.payload, "studio", preview.nonce);
-  const blendkit = s.blendkitUrl;
 
   return (
     <>
@@ -60,66 +45,67 @@ export function StudioPageClient() {
         />
       ) : null}
       <main id="main" data-zone="studio">
-        <PageHeader index={s.index} eyebrow={s.eyebrow} title={s.title} lede={s.lede}>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            <CommandButton command="get_cv" />
-          </div>
-        </PageHeader>
+        <div className="page">
+          <PageHeader index={s.index} eyebrow={s.eyebrow} title={s.title} lede={s.lede} />
 
-        <Section label={asText(s.portfolioLabel)}>
-          <div className="studio-split">
-            <div>
-              <div className="measure">
-                <p>{renderHtml(s.portfolioHtml)}</p>
-              </div>
-              <div className="mt-6">
+          <Section
+            id="portfolio"
+            label={s.portfolioLabel}
+            note={
+              s.blendkitUrl ? (
                 <a
-                  href={blendkit}
+                  href={s.blendkitUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h4"
                 >
-                  <span className="p">&gt;</span>
-                  {asText(s.blendkitLabel)}
+                  {s.blendkitLabel}
                 </a>
-              </div>
+              ) : undefined
+            }
+          >
+            <div className="prose">
+              <p>{renderHtml(s.portfolioHtml)}</p>
             </div>
-            <DirRow
-              kind="dir"
-              n={asText(s.portfolioCard.n)}
-              name={asText(s.portfolioCard.title)}
-              size={asText(s.portfolioCard.meta)}
-              blurb={asText(s.portfolioCard.body)}
-              href={blendkit}
-            />
-          </div>
-        </Section>
-
-        <Section label={asText(s.practiceLabel)} narrow>
-          <SpecList items={asSpecList(s.practice)} />
-        </Section>
-
-        <Section label={asText(s.selectedLabel)} narrow>
-          <div className="ledger">
-            {(s.selected || []).map((item) => (
-              <DirRow
-                key={asText(item.n)}
-                kind="dir"
-                n={asText(item.n)}
-                name={asText(item.title)}
-                size={asText(item.meta)}
-                blurb={asText(item.body)}
-                href={item.href ? asText(item.href) : undefined}
+            <div className="index mt-6">
+              <IndexRow
+                n={s.portfolioCard?.n}
+                title={s.portfolioCard?.title}
+                tag={s.portfolioCard?.meta}
+                blurb={s.portfolioCard?.body}
+                href={s.blendkitUrl}
               />
-            ))}
-          </div>
-        </Section>
+            </div>
+          </Section>
 
-        <Section label={asText(s.relatedLabel)} narrow>
-          <div className="measure">
-            <p>{renderHtml(s.relatedHtml)}</p>
-          </div>
-        </Section>
+          <Section id="practice" label={s.practiceLabel}>
+            <SpecList items={asSpecList(s.practice)} />
+          </Section>
+
+          <Section
+            id="selected"
+            label={s.selectedLabel}
+            note={`${String((s.selected || []).length).padStart(2, "0")} entries`}
+          >
+            <div className="index">
+              {(s.selected || []).map((item) => (
+                <IndexRow
+                  key={item.n}
+                  n={item.n}
+                  title={item.title}
+                  tag={item.meta}
+                  blurb={item.body}
+                  href={item.href}
+                />
+              ))}
+            </div>
+          </Section>
+
+          <Section id="related" label={s.relatedLabel}>
+            <div className="prose">
+              <p>{renderHtml(s.relatedHtml)}</p>
+            </div>
+          </Section>
+        </div>
       </main>
     </>
   );

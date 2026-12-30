@@ -224,10 +224,7 @@ export function PreviewBanner({
   detail?: string;
 }) {
   return (
-    <div
-      className="border-b border-copper/50 bg-copper/10 px-5 py-2 text-center font-mono text-[0.7rem] tracking-[0.16em] text-copper uppercase"
-      role="status"
-    >
+    <div className="preview-banner" role="status">
       CMS preview · {label}
       {detail ? ` · ${detail}` : ""} · not published
     </div>

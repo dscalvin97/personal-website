@@ -1,8 +1,8 @@
 {
-  "languages": "TypeScript, JavaScript, Python, C#, PHP, SQL",
-  "web": "React, Next.js, Node.js, Express, FastAPI, Django, Angular, Svelte, TailwindCSS",
-  "data": "PostgreSQL, Redis, Strapi, Contentful, Drupal, Drizzle, Objection",
-  "cloud": "GCP, AWS (S3, CloudFront, EC2, Lambda), Docker, Git",
-  "creative": "Blender, Unity, Substance Painter/Designer, ComfyUI, Photoshop, Illustrator",
+  "languages": "TypeScript and JavaScript day to day, Python for pipelines, and C#, PHP, or SQL when a project needs them",
+  "web": "React and Next.js on the front, Node and Express on the back, FastAPI or Django where Python fits",
+  "data": "PostgreSQL by default, Redis where latency matters, Strapi or Contentful for content teams",
+  "cloud": "GCP and AWS, Docker, Git",
+  "creative": "Blender, Unity, Substance Painter and Designer, ComfyUI, Photoshop, Illustrator",
   "also": "REST APIs, multilingual CMS, AI image pipelines, performance budgets"
 }

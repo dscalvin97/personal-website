@@ -2,7 +2,7 @@
   "index": "01",
   "eyebrow": "Work",
   "title": "Work history.",
-  "lede": "Roles, places, and what I actually shipped. Updated from the CMS content file.",
+  "lede": "Roles, companies, and the work behind each one.",
   "sections": {
     "experience": "Experience",
     "highlights": "Highlights",
@@ -10,6 +10,6 @@
     "tools": "Tools",
     "contact": "Contact"
   },
-  "toolsNote": "Not a skill bar. Things I have actually shipped with. Full timeline in the PDF.",
+  "toolsNote": "Tools used across these roles. The full timeline is in the resume PDF.",
   "resumeLabel": "Download resume PDF"
 }

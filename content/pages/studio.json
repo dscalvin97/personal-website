@@ -2,22 +2,22 @@
   "index": "02",
   "eyebrow": "Studio",
   "title": "Form, light, and materials.",
-  "lede": "Blender and Unity before the web work. Portfolio of Blender assets and scenes on BlendKit; pipelines at Fynd that produced 100,000+ captioned training images.",
+  "lede": "Blender and Unity came before the web work. Live assets on BlendKit; at Fynd, pipelines that produced 100,000+ captioned training images.",
   "blendkitUrl": "https://www.blendkit.com/?query=author_id:908",
-  "blendkitLabel": "BlendKit portfolio",
+  "blendkitLabel": "browse the full catalog",
   "portfolioLabel": "Portfolio",
-  "portfolioHtml": "Live Blender work — models, scenes, and renders — is on <a href=\"https://www.blendkit.com/?query=author_id:908\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">BlendKit</a>.",
+  "portfolioHtml": "Everything I've published in Blender — models, scenes, and renders — is on <a href=\"https://www.blendkit.com/?query=author_id:908\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">BlendKit</a>.",
   "portfolioCard": {
     "n": "01",
     "title": "BlendKit author page",
-    "body": "Browse the full 3D catalog — assets and scenes published under this account.",
+    "body": "Every asset and scene under this account, in one catalog.",
     "meta": "blendkit.com ↗"
   },
   "practiceLabel": "Practice",
   "practice": [
     {
-      "k": "Portfolio",
-      "v": "BlendKit (Blender assets & scenes)"
+      "k": "Training",
+      "v": "MAAC diploma, Game Design & Development (2018)"
     },
     {
       "k": "Professional",
@@ -39,7 +39,7 @@
       "title": "Automated training imagery",
       "meta": "Fynd",
       "href": "https://www.linkedin.com/in/dscalvin",
-      "body": "Python, Blender, and JavaScript pipelines that produced 100,000+ captioned images for ML models."
+      "body": "Python, Blender, and JS pipelines that produced 100,000+ captioned images for ML models."
     },
     {
       "n": "02",
@@ -55,6 +55,6 @@
     }
   ],
   "relatedLabel": "Related",
-  "relatedHtml": "Timeline on the <a href=\"/developer/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">software page</a>. Fiber work on the <a href=\"/craft/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">crochet page</a>. <a href=\"/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">Home</a>.",
-  "metaDescription": "Calvin Dsouza — 3D artist. Blender work on BlendKit, pipelines at Fynd, Unity at HERE."
+  "relatedHtml": "The full timeline is on the <a href=\"/developer/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">software page</a>. Patterns on the <a href=\"/craft/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">crochet page</a>. <a href=\"/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">Home</a>.",
+  "metaDescription": "Calvin Dsouza's 3D studio: Blender assets on BlendKit, training-image pipelines from Fynd, and Unity prototypes from HERE."
 }

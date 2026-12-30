@@ -2,7 +2,7 @@
   "meta": "Mumbai · fullstack · 3D · crochet",
   "nameFirst": "Calvin",
   "nameLast": "Dsouza",
-  "lede": "Calvin Dsouza makes software, 3D renders, and crochet patterns from Mumbai.",
+  "lede": "Software, 3D renders, and crochet patterns — made in Mumbai.",
   "links": [
     {
       "label": "LinkedIn",
@@ -21,32 +21,32 @@
       "href": "/developer/",
       "n": "01",
       "title": "Software",
-      "meta": "Practice",
-      "blurb": "Web apps, APIs, and CMS across Kolors, Snapwork, Fynd, and HERE."
+      "meta": "work",
+      "blurb": "Web apps, APIs, and CMS built at Kolors, Snapwork, Fynd, and HERE."
     },
     {
       "href": "/studio/",
       "n": "02",
       "title": "Studio",
-      "meta": "Practice",
-      "blurb": "Blender, Unity, automated image pipelines."
+      "meta": "renders",
+      "blurb": "Blender scenes, Unity prototypes, and automated image pipelines."
     },
     {
       "href": "/craft/",
       "n": "03",
       "title": "Crochet",
-      "meta": "Practice",
-      "blurb": "Crochet — tension, loops, gauge, finished objects."
+      "meta": "handmade",
+      "blurb": "Amigurumi, homeware, and written patterns."
     },
     {
       "href": "/templates/",
       "n": "04",
       "title": "Templates",
-      "meta": "Catalog",
-      "blurb": "Party apps you can deploy in a minute."
+      "meta": "repos",
+      "blurb": "Party apps in one repo — clone, fill in one JSON file, deploy."
     }
   ],
   "currentlyTitle": "Currently",
-  "currentlyHtml": "Senior fullstack developer at <a href=\"https://www.kolorsworld.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">Kolors India</a>. Web products, firmware-adjacent work, and home automation.",
-  "currentlyHtml2": "Based in Mumbai. Open to interesting work. Full timeline on the <a href=\"/developer/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">software page</a>."
+  "currentlyHtml": "Senior fullstack developer at <a href=\"https://www.kolorsworld.com/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">Kolors India</a> — web products, firmware, and home automation on connected electrical products.",
+  "currentlyHtml2": "Based in Mumbai, open to interesting work. The full timeline is on the <a href=\"/developer/\" class=\"text-brass underline decoration-copper/50 underline-offset-4 hover:text-copper\">software page</a>."
 }

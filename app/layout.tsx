@@ -1,35 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Schibsted_Grotesk, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { ReactiveField } from "@/components/reactive-field";
-import { home, profile, roles, shared } from "@/lib/content";
+import { home, profile, roles, shared, siteMeta } from "@/lib/content";
 
-// Instrument Serif dropped: the locked colophon names only mono + sans
-// (Leo's ruling, carried as risk 2 in discussions/2026-10-23-redesign-intent.md).
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-sans",
+// Ledger Grid: one sans for everything, one mono strictly for data
+// columns (years, tags, index numbers, the meta bar). Both self-hosted
+// at build by next/font — no runtime CDN requests. The variables are
+// distinct from the --font-* theme tokens, so nothing is
+// self-referential.
+const sans = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
-  weight: "variable",
   display: "swap",
 });
 
 const mono = Geist_Mono({
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: "variable",
   display: "swap",
 });
 
-const description =
-  profile.summary || profile.headline || home.lede;
+const description = profile.summary || profile.headline || home.lede;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://calvin.makes.fyi"),
   title: {
-    default: shared.brandName,
+    default: siteMeta.title,
     template: `%s · ${shared.brandName}`,
   },
   description,
@@ -40,21 +39,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: shared.brandName,
-    title: shared.brandName,
+    title: siteMeta.title,
     description,
     locale: "en_IN",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: shared.brandName,
+    title: siteMeta.title,
     description,
   },
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#0c110e",
+  colorScheme: "light",
+  themeColor: "#ffffff",
 };
 
 // Derived from content so a role change doesn't leave stale structured data.
@@ -82,14 +81,10 @@ const personJsonLd = {
   sameAs: [profile.links.linkedin, profile.links.github],
 };
 
-// Pre-paint: apply saved field and theme preferences before first paint so
-// users never see a flash of dots or the wrong theme (inline, no hydration).
-const bootScript = `try{if(localStorage.getItem("cf-field")==="0")document.documentElement.classList.add("no-field");if(localStorage.getItem("cf-theme")==="light"){document.documentElement.dataset.theme="light";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#f4f0e6")}}catch(e){}`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${schibsted.variable} ${mono.variable}`}>
-      <body className="min-h-screen">
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>
         <Analytics />
         <script
           type="application/ld+json"
@@ -97,17 +92,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:text-accent-ink"
-        >
+        <a className="skip" href="#main">
           Skip to content
         </a>
-        <ReactiveField />
         <SiteNav />
-        {children}
-        <SiteFooter />
+        <div className="field">
+          <div className="metabar">
+            <span>
+              {profile.location} <span className="rail-sep">·</span> IST{" "}
+              <span className="rail-sep">·</span> Open to interesting work
+            </span>
+            <span>
+              calvin.makes.fyi <span className="rail-sep">·</span> Updated{" "}
+              {siteMeta.updatedAt}
+            </span>
+          </div>
+          {children}
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );

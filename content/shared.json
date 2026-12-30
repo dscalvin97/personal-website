@@ -20,7 +20,7 @@
     {
       "href": "/templates/",
       "label": "Templates",
-      "descriptor": "Party apps you can deploy in a minute"
+      "descriptor": "Party invite apps with one-click deploys"
     }
   ],
   "footerLinks": [
@@ -36,10 +36,6 @@
     {
       "label": "GitHub",
       "href": "https://github.com/dscalvin97"
-    },
-    {
-      "label": "Gumroad",
-      "href": "https://dscalvin.gumroad.com/"
     }
   ]
 }

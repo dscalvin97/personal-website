@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile, workPage } from "@/lib/content";
 
 // /work merged into /developer (confirmed structural decision).
 // Static export can't send a real 301 (redirects() is unsupported
@@ -15,16 +16,24 @@ export default function WorkPage() {
   return (
     <main id="main" data-zone="work">
       <meta httpEquiv="refresh" content="0;url=/developer/" />
-      <div className="shell page-head">
-        <p className="eyebrow">moved</p>
-        <h1 className="page-title">Work lives under Software now.</h1>
-        <p className="page-lede">
-          Roles, education, highlights, and the full timeline are on the{" "}
-          <a href="/developer/" className="link">
-            software page
-          </a>
-          .
+      <div className="page">
+        <p className="page-index">
+          {workPage.index} <span aria-hidden="true">·</span> {workPage.eyebrow}
         </p>
+        <h1 className="page-title">{workPage.title}</h1>
+        <p className="page-lede">{workPage.lede}</p>
+        <div className="page-actions">
+          <a className="btn btn-primary" href="/developer/">
+            Software page
+          </a>
+          <a
+            className="btn btn-quiet"
+            href={profile.resumePdf}
+            download="Calvin-Dsouza-Resume.pdf"
+          >
+            {workPage.resumeLabel}
+          </a>
+        </div>
       </div>
     </main>
   );
