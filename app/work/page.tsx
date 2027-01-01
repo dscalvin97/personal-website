@@ -1,16 +1,30 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { profile, workPage } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 // /work merged into /developer (confirmed structural decision).
 // Static export can't send a real 301 (redirects() is unsupported
 // under output:"export" — Next 16 static-exports doc), so this stub
 // emits the same 0-delay meta refresh Next itself emits for
 // permanentRedirect(), with a visible fallback link for no-JS.
-export const metadata: Metadata = {
-  title: "Work",
-  alternates: { canonical: "/developer/" },
-  robots: { index: false },
-};
+// The OG/Twitter block points at the canonical target too, so the
+// stub never advertises itself (or the home URL) as the shared page.
+export async function generateMetadata(
+  _props: object,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  return {
+    ...(await pageMetadata(
+      {
+        title: "Work",
+        description: profile.summary,
+        path: "/developer/",
+      },
+      parent,
+    )),
+    robots: { index: false },
+  };
+}
 
 export default function WorkPage() {
   return (

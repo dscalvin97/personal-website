@@ -59,12 +59,24 @@ export const viewport: Viewport = {
 // Derived from content so a role change doesn't leave stale structured data.
 const currentRole = roles[0];
 
+// Two entities, one identity: the WebSite names the publisher so search
+// engines can tie the site to the person instead of guessing. sameAs lists
+// only the identity profiles that are actually linked from the site
+// (content/profile.json → linkedin, github); profile.links.website is the
+// entity's own url, not a sameAs, and the dormant gumroad field is left out
+// because nothing on the site points at it.
+const personId = `${profile.links.website}#person`;
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: profile.name,
   url: profile.links.website,
-  email: `mailto:${profile.email}`,
+  // Bare address: schema.org's Person.email is an EmailAddress, and a
+  // "mailto:" prefix is not one. The address is already public in the
+  // footer, so nothing new ships to the client.
+  email: profile.email,
   jobTitle: currentRole?.title,
   worksFor: currentRole
     ? {
@@ -81,6 +93,21 @@ const personJsonLd = {
   sameAs: [profile.links.linkedin, profile.links.github],
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: shared.brandName,
+  url: profile.links.website,
+  inLanguage: "en",
+  publisher: { "@id": personId },
+};
+
+// Server-rendered <script type="application/ld+json"> only — no client JS,
+// valid under output:"export". `<` is escaped because JSON.stringify output
+// is not safe to drop raw into an HTML script block.
+const jsonLd = (data: object) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
@@ -88,9 +115,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Analytics />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }}
         />
         <a className="skip" href="#main">
           Skip to content
