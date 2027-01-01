@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     template: `%s · ${shared.brandName}`,
   },
   description,
+  verification: { google: "WIo7iOa7h6ko_LWYZ6Bf3h7cSRPrRQ2w68DE_Txu3v0" },
   applicationName: shared.brandName,
   authors: [{ name: profile.name, url: profile.links.website }],
   creator: profile.name,
